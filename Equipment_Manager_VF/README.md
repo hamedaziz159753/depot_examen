@@ -92,3 +92,5 @@ Les étudiants reçoivent le code de l'application et doivent réaliser eux-mêm
 - `Jenkinsfile`
 
 Ils doivent également versionner le projet avec Git et configurer le pipeline Jenkins selon le sujet d'examen.
+
+changement du branche
