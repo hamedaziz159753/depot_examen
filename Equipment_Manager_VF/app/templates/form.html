@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Modifier' if equipment else 'Ajouter' }} un équipement{% endblock %}
+{% block content %}
+  <section class="page-heading">
+    <div>
+      <h1>{{ 'Modifier' if equipment else 'Ajouter' }} un équipement</h1>
+      <p>Renseignez les informations de l'équipement informatique.</p>
+    </div>
+    <a class="button light" href="{{ url_for('main.index') }}">← Retour</a>
+  </section>
+  {% set v = values if values else (equipment if equipment else {}) %}
+  <section class="panel form-panel">
+    <form method="post">
+      <label>Nom de l'équipement
+        <input name="name" required maxlength="120" value="{{ v.name if v.name is defined else '' }}" placeholder="Ex. Dell Latitude 5440">
+      </label>
+      <label>Catégorie
+        <select name="category" required>
+          {% for category in ['Laptop', 'Desktop', 'Printer', 'Server', 'Network'] %}
+            <option value="{{ category }}" {% if v.category is defined and v.category == category %}selected{% endif %}>{{ category }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Numéro de série
+        <input name="serial_number" required maxlength="100" value="{{ v.serial_number if v.serial_number is defined else '' }}" placeholder="Ex. IT-2026-001">
+      </label>
+      <label>Emplacement
+        <input name="location" required maxlength="120" value="{{ v.location if v.location is defined else '' }}" placeholder="Ex. Salle réseau">
+      </label>
+      <label>État
+        <select name="status" required>
+          {% for status in ['Available', 'In use'] %}
+            <option value="{{ status }}" {% if v.status is defined and v.status == status %}selected{% endif %}>{{ status }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <div class="form-actions">
+        <button class="button primary" type="submit">Enregistrer</button>
+        <a class="button light" href="{{ url_for('main.index') }}">Annuler</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

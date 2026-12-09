@@ -1,0 +1,40 @@
+services:
+
+  # Service Web : application Flask
+  web:
+    image: ..............................
+    ports:
+      - ...........................................
+    environment:
+      DATABASE_URL: "postgresql+psycopg://equipmentuser:equipmentpass@db:5432/equipmentdb"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - equipment-network
+
+  # Service DB : serveur PostgreSQL
+  db:
+    image: ...................................
+    environment:
+      POSTGRES_DB: equipmentdb
+      POSTGRES_USER: equipmentuser
+      POSTGRES_PASSWORD: equipmentpass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U equipmentuser -d equipmentdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - equipment-network
+
+# Définition du réseau
+networks:
+  equipment-network:
+    driver: bridge
+
+# Définition du volume persistant
+volumes:
+  postgres_data:

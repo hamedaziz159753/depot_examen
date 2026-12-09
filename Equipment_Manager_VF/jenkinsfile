@@ -1,0 +1,24 @@
+
+pipeline {
+
+    agent {
+        label 'python'
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Launch Python Application') {
+            steps {
+                sh 'python3 --version'
+                sh 'python3 -m pip install -r requirements.txt'
+                sh 'python3 run.py'
+            }
+        }
+    }
+}

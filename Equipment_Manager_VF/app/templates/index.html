@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Parc informatique | IT Equipment Manager{% endblock %}
+{% block content %}
+  <section class="page-heading">
+    <div>
+      <h1>Parc informatique</h1>
+      <p>Consultez et gérez les équipements de votre établissement.</p>
+    </div>
+    <a class="button primary" href="{{ url_for('main.add_equipment') }}">+ Ajouter un équipement</a>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><span>Total équipements</span><strong>{{ total }}</strong></div>
+    <div class="stat"><span>Disponibles</span><strong>{{ available }}</strong></div>
+    <div class="stat"><span>En utilisation</span><strong>{{ in_use }}</strong></div>
+  </section>
+
+  <form class="search" method="get" action="{{ url_for('main.index') }}">
+    <input type="search" name="q" value="{{ search }}" placeholder="Rechercher par nom, catégorie, numéro de série...">
+    <button class="button" type="submit">Rechercher</button>
+    {% if search %}<a class="button light" href="{{ url_for('main.index') }}">Réinitialiser</a>{% endif %}
+  </form>
+
+  <section class="panel">
+    <div class="panel-heading"><h2>Liste des équipements</h2><span>{{ equipment|length }} résultat(s)</span></div>
+    {% if equipment %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Nom</th><th>Catégorie</th><th>N° de série</th><th>Emplacement</th><th>État</th><th>Actions</th></tr></thead>
+        <tbody>
+        {% for item in equipment %}
+          <tr>
+            <td><strong>{{ item.name }}</strong></td>
+            <td>{{ item.category }}</td>
+            <td>{{ item.serial_number }}</td>
+            <td>{{ item.location }}</td>
+            <td><span class="status {{ 'available' if item.status == 'Available' else 'in-use' }}">{{ item.status }}</span></td>
+            <td class="actions">
+              <a href="{{ url_for('main.edit_equipment', equipment_id=item.id) }}">Modifier</a>
+              <form method="post" action="{{ url_for('main.delete_equipment', equipment_id=item.id) }}" onsubmit="return confirm('Supprimer cet équipement ?');">
+                <button class="link danger" type="submit">Supprimer</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <div class="empty">Aucun équipement trouvé. Ajoutez votre premier équipement.</div>
+    {% endif %}
+  </section>
+{% endblock %}
