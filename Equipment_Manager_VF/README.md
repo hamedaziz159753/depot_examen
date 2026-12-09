@@ -1,3 +1,4 @@
+abcdefghi
 # Equipment Manager
 
 Application web pédagogique de gestion d'un parc informatique, développée avec Flask et SQLAlchemy.
